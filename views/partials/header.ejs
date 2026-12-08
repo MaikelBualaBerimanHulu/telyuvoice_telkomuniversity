@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-[#FAFAFA]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title !== 'undefined' ? title : 'Telyu Voice — Layanan Aspirasi Mahasiswa Telkom University' %></title>
+
+    <!-- Google Fonts: Plus Jakarta Sans + Public Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Compiled Tailwind v4 CSS & JS -->
+    <link rel="stylesheet" href="/build/app.css">
+    <script type="module" src="/build/app.js"></script>
+</head>
+<body class="flex flex-col min-h-full text-zinc-800 antialiased bg-[#FAFAFA]">
+
+    <!-- 3-Zone Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur-sm">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between gap-8">
+                <!-- Zone 1: Brand Wordmark (Single line, no subtitle/badge) -->
+                <a href="/" class="font-display text-lg font-bold tracking-tight text-zinc-950 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9B111E] rounded-sm">
+                    Telyu <span class="text-[#9B111E]">Voice</span>
+                </a>
+
+                <!-- Zone 2: Concise Navigation Links -->
+                <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600">
+                    <% if (currentUser) { %>
+                        <a href="/" class="hover:text-zinc-950 hover:underline underline-offset-4 decoration-zinc-300 transition-colors duration-150 whitespace-nowrap shrink-0 <%= currentPath === '/' ? 'text-zinc-950 font-semibold' : '' %>">
+                            Beranda
+                        </a>
+                        <a href="/dashboard" class="hover:text-zinc-950 hover:underline underline-offset-4 decoration-zinc-300 transition-colors duration-150 whitespace-nowrap shrink-0 <%= currentPath.startsWith('/dashboard') ? 'text-zinc-950 font-semibold' : '' %>">
+                            Aspirasi
+                        </a>
+                        <a href="/aspirations/create" class="hover:text-zinc-950 hover:underline underline-offset-4 decoration-zinc-300 transition-colors duration-150 whitespace-nowrap shrink-0 <%= currentPath === '/aspirations/create' ? 'text-zinc-950 font-semibold' : '' %>">
+                            Buat Laporan
+                        </a>
+                        <% if (isAdminUnlocked) { %>
+                            <a href="/admin/dashboard" class="hover:text-[#9B111E] hover:underline underline-offset-4 decoration-[#9B111E]/40 transition-colors duration-150 whitespace-nowrap shrink-0 <%= currentPath.startsWith('/admin') ? 'text-[#9B111E] font-semibold' : '' %>">
+                                Konsol Staff
+                            </a>
+                        <% } %>
+                    <% } else { %>
+                        <a href="/#alur" class="hover:text-zinc-950 hover:underline underline-offset-4 decoration-zinc-300 transition-colors duration-150 whitespace-nowrap shrink-0">
+                            Alur Kerja
+                        </a>
+                        <a href="/#kategori" class="hover:text-zinc-950 hover:underline underline-offset-4 decoration-zinc-300 transition-colors duration-150 whitespace-nowrap shrink-0">
+                            Kategori
+                        </a>
+                        <a href="/#aspirasi" class="hover:text-zinc-950 hover:underline underline-offset-4 decoration-zinc-300 transition-colors duration-150 whitespace-nowrap shrink-0">
+                            Aspirasi Publik
+                        </a>
+                        <a href="/#faq" class="hover:text-zinc-950 hover:underline underline-offset-4 decoration-zinc-300 transition-colors duration-150 whitespace-nowrap shrink-0">
+                            FAQ
+                        </a>
+                        <a href="/login" class="hover:text-zinc-950 hover:underline underline-offset-4 decoration-zinc-300 transition-colors duration-150 whitespace-nowrap shrink-0 <%= currentPath === '/login' ? 'text-zinc-950 font-semibold' : '' %>">
+                            Masuk
+                        </a>
+                    <% } %>
+                </nav>
+
+                <!-- Zone 3: Single Primary Action -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <% if (currentUser) { %>
+                        <form action="/logout" method="POST" class="inline">
+                            <button type="submit" class="btn-press rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 whitespace-nowrap shrink-0">
+                                Keluar · <%= currentUser.name.split(' ')[0] %>
+                            </button>
+                        </form>
+                    <% } else { %>
+                        <a href="/register" class="btn-press rounded-lg bg-[#9B111E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#7F0D18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B111E] whitespace-nowrap shrink-0">
+                            Sampaikan Aspirasi
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Compact Mobile Secondary Nav (only visible below md) -->
+            <div class="flex md:hidden items-center gap-5 overflow-x-auto border-t border-zinc-100 py-2.5 text-xs font-medium text-zinc-600">
+                <% if (currentUser) { %>
+                    <a href="/" class="whitespace-nowrap shrink-0 hover:text-zinc-950">Beranda</a>
+                    <a href="/dashboard" class="whitespace-nowrap shrink-0 hover:text-zinc-950">Aspirasi</a>
+                    <a href="/aspirations/create" class="whitespace-nowrap shrink-0 hover:text-zinc-950">Buat Laporan</a>
+                    <% if (isAdminUnlocked) { %>
+                        <a href="/admin/dashboard" class="whitespace-nowrap shrink-0 text-[#9B111E]">Konsol Staff</a>
+                    <% } %>
+                <% } else { %>
+                    <a href="/#alur" class="whitespace-nowrap shrink-0 hover:text-zinc-950">Alur Kerja</a>
+                    <a href="/#kategori" class="whitespace-nowrap shrink-0 hover:text-zinc-950">Kategori</a>
+                    <a href="/#aspirasi" class="whitespace-nowrap shrink-0 hover:text-zinc-950">Aspirasi</a>
+                    <a href="/#faq" class="whitespace-nowrap shrink-0 hover:text-zinc-950">FAQ</a>
+                    <a href="/login" class="whitespace-nowrap shrink-0 text-zinc-900 font-semibold">Masuk</a>
+                <% } %>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <% if (flash && (flash.success || flash.error)) { %>
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-6">
+                <% if (flash.success) { %>
+                    <div role="status" class="enter-soft flex items-center gap-3 rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-emerald-900 text-sm">
+                        <i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-700"></i>
+                        <p class="font-medium"><%= flash.success %></p>
+                    </div>
+                <% } %>
+                <% if (flash.error) { %>
+                    <div role="alert" class="enter-soft flex items-center gap-3 rounded-lg border border-rose-200 bg-rose-50/70 px-4 py-3 text-rose-900 text-sm">
+                        <i data-lucide="alert-circle" class="h-4 w-4 shrink-0 text-rose-700"></i>
+                        <p class="font-medium"><%= flash.error %></p>
+                    </div>
+                <% } %>
+            </div>
+        <% } %>

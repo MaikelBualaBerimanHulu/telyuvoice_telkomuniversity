@@ -1,0 +1,317 @@
+<%- include('partials/header', { title }) %>
+
+<!-- 1. Hero Section -->
+<section class="bg-white border-b border-zinc-200">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <!-- Left Column: Proposition -->
+            <div class="lg:col-span-6 flex flex-col justify-center space-y-6 enter-soft">
+                <p class="text-xs font-semibold tracking-wide text-[#9B111E] uppercase">
+                    Telkom University · Kanal Aspirasi Mahasiswa
+                </p>
+
+                <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.12]">
+                    Suarakan aspirasi kampus secara terstruktur dan terpantau.
+                </h1>
+
+                <p class="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-[56ch]">
+                    Telyu Voice menyediakan wadah resmi bagi mahasiswa untuk menyampaikan laporan akademik, fasilitas, dan layanan kampus melalui tulisan maupun rekaman suara langsung.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-5 pt-2">
+                    <% if (currentUser) { %>
+                        <a href="/aspirations/create" class="btn-press rounded-lg bg-[#9B111E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#7F0D18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B111E] whitespace-nowrap shrink-0">
+                            Buat Aspirasi Baru
+                        </a>
+                        <a href="/dashboard" class="arrow-link text-sm font-semibold text-zinc-700 hover:text-zinc-950 underline underline-offset-4 decoration-zinc-300 transition-colors whitespace-nowrap shrink-0">
+                            Buka Dashboard <span class="arrow-icon" aria-hidden="true">→</span>
+                        </a>
+                    <% } else { %>
+                        <a href="/register" class="btn-press rounded-lg bg-[#9B111E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#7F0D18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B111E] whitespace-nowrap shrink-0">
+                            Mulai Sampaikan Aspirasi
+                        </a>
+                        <a href="#aspirasi" class="arrow-link text-sm font-semibold text-zinc-700 hover:text-zinc-950 underline underline-offset-4 decoration-zinc-300 transition-colors whitespace-nowrap shrink-0">
+                            Lihat aspirasi publik <span class="arrow-icon" aria-hidden="true">→</span>
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Right Column: Architectural Campus Visual -->
+            <div class="lg:col-span-6 enter-soft flex items-center">
+                <div class="hero-media relative w-full aspect-[16/10] rounded-xl border border-zinc-200 bg-zinc-100 overflow-hidden">
+                    <!-- Fallback surface if image fails -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center bg-zinc-100 text-zinc-400 p-6 text-center">
+                        <i data-lucide="building-2" class="h-10 w-10 mb-2"></i>
+                        <span class="text-xs font-medium text-zinc-500">Gedung Rektorat Telkom University</span>
+                    </div>
+                    <img
+                        src="/assets/aistudio/image_0b5d1f06.png"
+                        alt="Gedung Bangkit Rektorat Kampus Telkom University"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none'"
+                        class="relative z-10 h-full w-full object-cover object-center"
+                    >
+                </div>
+            </div>
+        </div>
+
+        <!-- 4-Column Live Status Strip (full-width row below hero split) -->
+        <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-zinc-200 bg-[#FAFAFA] divide-y lg:divide-y-0 lg:divide-x divide-zinc-200">
+            <div class="p-5 sm:p-6">
+                <p class="text-xs font-medium text-zinc-500">Total Laporan</p>
+                <p class="mt-2 font-mono text-2xl sm:text-3xl font-semibold text-zinc-950 tabular-nums"><%= stats.total ?? 0 %></p>
+            </div>
+            <div class="p-5 sm:p-6">
+                <p class="text-xs font-medium text-zinc-500">Menunggu Verifikasi</p>
+                <p class="mt-2 font-mono text-2xl sm:text-3xl font-semibold text-amber-700 tabular-nums"><%= stats.pending ?? 0 %></p>
+            </div>
+            <div class="p-5 sm:p-6 border-t lg:border-t-0 border-zinc-200">
+                <p class="text-xs font-medium text-zinc-500">Sedang Diproses</p>
+                <p class="mt-2 font-mono text-2xl sm:text-3xl font-semibold text-blue-700 tabular-nums"><%= stats.proses ?? 0 %></p>
+            </div>
+            <div class="p-5 sm:p-6 border-t lg:border-t-0 border-zinc-200">
+                <p class="text-xs font-medium text-zinc-500">Laporan Selesai</p>
+                <p class="mt-2 font-mono text-2xl sm:text-3xl font-semibold text-emerald-700 tabular-nums"><%= stats.selesai ?? 0 %></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Alur Kerja (Mechanism) -->
+<section id="alur" class="py-16 sm:py-20 bg-[#FAFAFA]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
+                Bagaimana laporan ditangani
+            </h2>
+            <p class="mt-3 text-base text-zinc-600 leading-relaxed">
+                Setiap aspirasi yang masuk melewati alur pencatatan terbuka agar mahasiswa mengetahui perkembangan tindak lanjut dari pihak kampus.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="border-t border-zinc-300 pt-6">
+                <h3 class="font-display text-base font-semibold text-zinc-950">
+                    01. Tulis atau Rekam Suara
+                </h3>
+                <p class="mt-2.5 text-sm text-zinc-600 leading-relaxed">
+                    Jelaskan kronologi kejadian dalam teks atau rekam pesan suara langsung dari browser. Anda dapat memilih menyembunyikan nama dari tampilan publik.
+                </p>
+            </div>
+
+            <div class="border-t border-zinc-300 pt-6">
+                <h3 class="font-display text-base font-semibold text-zinc-950">
+                    02. Dukungan Kolektif
+                </h3>
+                <p class="mt-2.5 text-sm text-zinc-600 leading-relaxed">
+                    Mahasiswa lain dapat memberikan dukungan suara (upvote) pada keluhan serupa sehingga isu yang berdampak luas lebih mudah terlihat.
+                </p>
+            </div>
+
+            <div class="border-t border-zinc-300 pt-6">
+                <h3 class="font-display text-base font-semibold text-zinc-950">
+                    03. Tindak Lanjut Resmi
+                </h3>
+                <p class="mt-2.5 text-sm text-zinc-600 leading-relaxed">
+                    Staff dan administrator memperbarui status laporan dari Menunggu hingga Selesai serta memberikan tanggapan resmi yang terverifikasi.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Ruang Lingkup Kategori (Asymmetric Directory) -->
+<section id="kategori" class="py-16 sm:py-20 bg-white border-y border-zinc-200">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div class="lg:col-span-5 space-y-4">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
+                    Kategori laporan yang dilayani
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                    Pengelompokan topik membantu staff mengarahkan laporan ke bagian akademik, logistik sarana, maupun layanan kemahasiswaan secara lebih cepat.
+                </p>
+                <div class="pt-2">
+                    <a href="<%= currentUser ? '/dashboard' : '/login' %>" class="arrow-link inline-flex items-center gap-1.5 text-sm font-semibold text-[#9B111E] hover:underline underline-offset-4">
+                        <span>Telusuri semua kategori</span> <i data-lucide="arrow-right" class="arrow-icon h-4 w-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 rounded-xl border border-zinc-200 bg-[#FAFAFA] divide-y divide-zinc-200 overflow-hidden">
+                <%
+                    const catItems = [
+                        { key: 'akademik', title: 'Akademik', desc: 'Sistem i-Gracias, registrasi mata kuliah (FRS), jadwal kuliah, dan perkuliahan.' },
+                        { key: 'fasilitas', title: 'Fasilitas Kampus', desc: 'Ruang kelas, kursi, pendingin ruangan, Wi-Fi kampus, hingga akses parkir gerbang.' },
+                        { key: 'layanan', title: 'Layanan Mahasiswa', desc: 'Administrasi kemahasiswaan, pengajuan surat, layanan keuangan, dan konseling.' },
+                        { key: 'lainnya', title: 'Lainnya', desc: 'Masukan umum, kegiatan mahasiswa, keamanan lingkungan, dan saran pengembangan.' },
+                    ];
+                %>
+                <% catItems.forEach((cat) => { %>
+                    <a href="<%= currentUser ? `/dashboard?category=${cat.key}` : '/login' %>" class="flex items-start justify-between gap-6 p-5 hover:bg-white transition-colors duration-150 group">
+                        <div class="transition-transform duration-150 group-hover:translate-x-0.5">
+                            <h3 class="font-display text-sm font-semibold text-zinc-950 group-hover:text-[#9B111E] transition-colors">
+                                <%= cat.title %>
+                            </h3>
+                            <p class="mt-1 text-sm text-zinc-600 leading-relaxed">
+                                <%= cat.desc %>
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs font-medium text-zinc-500 tabular-nums whitespace-nowrap shrink-0 pt-0.5">
+                            <%= (stats.categories && stats.categories[cat.key]) || 0 %> laporan
+                        </span>
+                    </a>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Aspirasi Publik Terpopuler (Proof / Active Feed Preview) -->
+<section id="aspirasi" class="py-16 sm:py-20 bg-[#FAFAFA]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+            <div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
+                    Aspirasi publik terpopuler
+                </h2>
+                <p class="mt-2 text-sm sm:text-base text-zinc-600">
+                    Laporan terbuka dengan dukungan terbanyak dari mahasiswa saat ini.
+                </p>
+            </div>
+            <a href="<%= currentUser ? '/dashboard' : '/login' %>" class="arrow-link text-sm font-semibold text-[#9B111E] hover:underline underline-offset-4 whitespace-nowrap shrink-0">
+                Lihat seluruh feed <span class="arrow-icon" aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <% if (recentAspirations.length === 0) { %>
+            <div class="rounded-xl border border-zinc-200 bg-white p-10 text-center">
+                <p class="text-sm text-zinc-500">Belum ada aspirasi publik yang dikirimkan.</p>
+            </div>
+        <% } else { %>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <% recentAspirations.forEach((aspiration) => { %>
+                    <%
+                        const statusMap = {
+                            pending: { label: 'Menunggu', cls: 'text-amber-700' },
+                            proses: { label: 'Diproses', cls: 'text-blue-700' },
+                            selesai: { label: 'Selesai', cls: 'text-emerald-700' },
+                        };
+                        const st = statusMap[aspiration.status] || statusMap.pending;
+                    %>
+                    <article class="card-lift rounded-xl border border-zinc-200 bg-white p-6 flex flex-col justify-between hover:border-zinc-300">
+                        <div>
+                            <!-- Clean unboxed metadata -->
+                            <div class="flex flex-wrap items-center gap-1.5 text-xs text-zinc-500 mb-3">
+                                <span class="capitalize font-medium text-zinc-700"><%= aspiration.category %></span>
+                                <span aria-hidden="true">·</span>
+                                <span class="font-medium <%= st.cls %>"><%= st.label %></span>
+                                <span aria-hidden="true">·</span>
+                                <span class="tabular-nums"><%= diffForHumans(aspiration.created_at) %></span>
+                            </div>
+
+                            <h3 class="font-display text-base font-semibold text-zinc-950 leading-snug mb-2">
+                                <a href="<%= currentUser ? `/aspirations/${aspiration.id}` : '/login' %>" class="hover:text-[#9B111E] transition-colors">
+                                    <%= aspiration.title %>
+                                </a>
+                            </h3>
+
+                            <p class="text-sm text-zinc-600 leading-relaxed line-clamp-3">
+                                <%= aspiration.content %>
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
+                            <span>Oleh Mahasiswa</span>
+                            <span class="font-mono font-medium text-zinc-800 tabular-nums">
+                                <%= aspiration.upvotes_count %> dukungan
+                            </span>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</section>
+
+<!-- 5. FAQ Section -->
+<section id="faq" class="py-16 sm:py-20 bg-white border-t border-zinc-200">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div class="lg:col-span-4">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
+                    Pertanyaan umum
+                </h2>
+                <p class="mt-2.5 text-sm text-zinc-600 leading-relaxed">
+                    Informasi ringkas mengenai privasi, format rekaman suara, serta alur respons dari pihak kampus.
+                </p>
+            </div>
+
+            <div class="lg:col-span-8 divide-y divide-zinc-200 border-y border-zinc-200">
+                <details class="group py-5" open>
+                    <summary class="flex cursor-pointer items-center justify-between gap-4 font-display text-sm sm:text-base font-semibold text-zinc-950 list-none">
+                        <span>Apakah identitas pelapor anonim disembunyikan di publik?</span>
+                        <i data-lucide="chevron-down" class="h-4 w-4 text-zinc-400 shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                    </summary>
+                    <p class="faq-body mt-3 text-sm text-zinc-600 leading-relaxed max-w-[65ch]">
+                        Ya. Jika opsi "Sampaikan sebagai Anonim" dicentang saat membuat laporan, nama Anda akan diganti menjadi "Anonim" pada halaman publik dan feed mahasiswa lain. Identitas hanya dapat dilihat oleh Staff dan Administrator untuk keperluan verifikasi dan tindak lanjut.
+                    </p>
+                </details>
+
+                <details class="group py-5">
+                    <summary class="flex cursor-pointer items-center justify-between gap-4 font-display text-sm sm:text-base font-semibold text-zinc-950 list-none">
+                        <span>Bagaimana cara kerja fitur rekaman suara langsung?</span>
+                        <i data-lucide="chevron-down" class="h-4 w-4 text-zinc-400 shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                    </summary>
+                    <p class="faq-body mt-3 text-sm text-zinc-600 leading-relaxed max-w-[65ch]">
+                        Pada halaman Buat Aspirasi, pilih metode "Teks & Rekaman Suara", lalu izinkan akses mikrofon browser Anda. Rekaman dapat diputar ulang sebelum dikirim dan mendukung format audio webm, wav, ogg, mp3, hingga m4a dengan ukuran maksimal 15 MB.
+                    </p>
+                </details>
+
+                <details class="group py-5">
+                    <summary class="flex cursor-pointer items-center justify-between gap-4 font-display text-sm sm:text-base font-semibold text-zinc-950 list-none">
+                        <span>Apa perbedaan tanggapan mahasiswa dan tanggapan resmi?</span>
+                        <i data-lucide="chevron-down" class="h-4 w-4 text-zinc-400 shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                    </summary>
+                    <p class="faq-body mt-3 text-sm text-zinc-600 leading-relaxed max-w-[65ch]">
+                        Komentar dari sesama mahasiswa tampil sebagai diskusi umum. Komentar yang dikirim oleh akun Staff atau Administrator dapat ditandai sebagai "Tanggapan Resmi" sehingga memiliki penanda khusus dan mudah dibedakan oleh pelapor.
+                    </p>
+                </details>
+
+                <details class="group py-5">
+                    <summary class="flex cursor-pointer items-center justify-between gap-4 font-display text-sm sm:text-base font-semibold text-zinc-950 list-none">
+                        <span>Apakah tersedia akun simulasi untuk mencoba peran Staff atau Admin?</span>
+                        <i data-lucide="chevron-down" class="h-4 w-4 text-zinc-400 shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                    </summary>
+                    <p class="faq-body mt-3 text-sm text-zinc-600 leading-relaxed max-w-[65ch]">
+                        Ya, Anda dapat memilih peran Mahasiswa, Staff Kampus, atau Administrator langsung saat mendaftar akun baru, atau masuk menggunakan akun demo yang tersedia pada halaman Masuk.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. Closing Action Band -->
+<section class="py-14 bg-[#FAFAFA] border-t border-zinc-200">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-xl border border-zinc-200 bg-white p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div class="max-w-xl">
+                <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-950">
+                    Punya keluhan atau saran untuk lingkungan kampus?
+                </h2>
+                <p class="mt-1.5 text-sm text-zinc-600">
+                    Sampaikan secara jelas agar dapat segera ditinjau dan ditindaklanjuti oleh tim terkait.
+                </p>
+            </div>
+            <div class="shrink-0">
+                <a href="<%= currentUser ? '/aspirations/create' : '/register' %>" class="btn-press inline-flex items-center justify-center rounded-lg bg-[#9B111E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#7F0D18] whitespace-nowrap shrink-0">
+                    <%= currentUser ? 'Buat Laporan Sekarang' : 'Daftar & Kirim Aspirasi' %>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

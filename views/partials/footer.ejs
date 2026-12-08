@@ -1,0 +1,41 @@
+    </main>
+
+    <!-- Quiet Editorial Footer -->
+    <footer class="border-t border-zinc-200 bg-white mt-auto">
+        <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                <div>
+                    <a href="/" class="font-display text-base font-bold tracking-tight text-zinc-950">
+                        Telyu <span class="text-[#9B111E]">Voice</span>
+                    </a>
+                    <p class="mt-1 text-xs text-zinc-500">
+                        Layanan penyampaian aspirasi dan pengaduan mahasiswa Telkom University.
+                    </p>
+                </div>
+
+                <nav aria-label="Footer" class="flex flex-wrap items-center gap-6 text-xs font-medium text-zinc-600">
+                    <a href="/#alur" class="hover:text-zinc-950 transition-colors">Alur Kerja</a>
+                    <a href="/#kategori" class="hover:text-zinc-950 transition-colors">Kategori</a>
+                    <a href="/#faq" class="hover:text-zinc-950 transition-colors">FAQ</a>
+                    <% if (currentUser) { %>
+                        <a href="/dashboard" class="hover:text-zinc-950 transition-colors">Dashboard</a>
+                    <% } else { %>
+                        <a href="/login" class="hover:text-zinc-950 transition-colors">Masuk</a>
+                    <% } %>
+                </nav>
+            </div>
+
+            <div class="mt-8 border-t border-zinc-100 pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-500">
+                <p>&copy; <%= currentYear %> Telyu Voice. Dikembangkan untuk civitas akademika Telkom University.</p>
+                <p>Transparansi Aspirasi Mahasiswa</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>

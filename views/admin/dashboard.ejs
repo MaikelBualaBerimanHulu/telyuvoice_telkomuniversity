@@ -1,0 +1,130 @@
+<%- include('../partials/header', { title }) %>
+
+<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 enter-soft">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 border-b border-zinc-200 mb-6">
+        <div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
+                Konsol Staff & Administrator
+            </h1>
+            <p class="mt-1 text-sm text-zinc-600">
+                Pantau seluruh laporan mahasiswa dan perbarui status tindak lanjut.
+            </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <a href="/dashboard" class="btn-press inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 whitespace-nowrap shrink-0">
+                Lihat Feed Mahasiswa
+            </a>
+            <form action="/admin/lock" method="POST" class="inline">
+                <button type="submit" class="btn-press inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-[#FAFAFA] px-3.5 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 whitespace-nowrap shrink-0">
+                    Kunci Admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-zinc-200 bg-white divide-y lg:divide-y-0 lg:divide-x divide-zinc-200 mb-8">
+        <div class="p-5">
+            <p class="text-xs font-medium text-zinc-500">Total Laporan</p>
+            <p class="mt-1.5 font-mono text-2xl font-semibold text-zinc-950 tabular-nums"><%= stats.total %></p>
+        </div>
+        <div class="p-5">
+            <p class="text-xs font-medium text-zinc-500">Menunggu Verifikasi</p>
+            <p class="mt-1.5 font-mono text-2xl font-semibold text-amber-700 tabular-nums"><%= stats.pending %></p>
+        </div>
+        <div class="p-5 border-t lg:border-t-0 border-zinc-200">
+            <p class="text-xs font-medium text-zinc-500">Sedang Diproses</p>
+            <p class="mt-1.5 font-mono text-2xl font-semibold text-blue-700 tabular-nums"><%= stats.proses %></p>
+        </div>
+        <div class="p-5 border-t lg:border-t-0 border-zinc-200">
+            <p class="text-xs font-medium text-zinc-500">Selesai Ditangani</p>
+            <p class="mt-1.5 font-mono text-2xl font-semibold text-emerald-700 tabular-nums"><%= stats.selesai %></p>
+        </div>
+    </div>
+
+    <!-- Dense Data Table -->
+    <div class="rounded-xl border border-zinc-200 bg-white overflow-hidden">
+        <div class="px-6 py-4 border-b border-zinc-200 flex items-center justify-between">
+            <h2 class="font-display text-base font-semibold text-zinc-950">Daftar Pengaduan</h2>
+            <span class="font-mono text-xs text-zinc-500 tabular-nums"><%= aspirations.length %> entri</span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-[#FAFAFA] border-b border-zinc-200 text-xs font-semibold text-zinc-600">
+                        <th class="px-5 py-3">Judul Aspirasi</th>
+                        <th class="px-5 py-3">Pengirim</th>
+                        <th class="px-5 py-3">Kategori</th>
+                        <th class="px-5 py-3">Metode</th>
+                        <th class="px-5 py-3">Status</th>
+                        <th class="px-5 py-3 text-right">Dukungan</th>
+                        <th class="px-5 py-3 text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 text-sm text-zinc-700">
+                    <% if (aspirations.length === 0) { %>
+                        <tr>
+                            <td colspan="7" class="px-6 py-12 text-center text-sm text-zinc-500">
+                                Belum ada aspirasi mahasiswa yang dikirimkan.
+                            </td>
+                        </tr>
+                    <% } else { %>
+                        <% aspirations.forEach((aspiration) => { %>
+                            <%
+                                const statusMap = {
+                                    pending: { label: 'Menunggu', cls: 'text-amber-700' },
+                                    proses: { label: 'Diproses', cls: 'text-blue-700' },
+                                    selesai: { label: 'Selesai', cls: 'text-emerald-700' },
+                                };
+                                const st = statusMap[aspiration.status] || statusMap.pending;
+                            %>
+                            <tr class="hover:bg-zinc-50/60 transition-colors">
+                                <td class="px-5 py-3.5 max-w-[280px]">
+                                    <div class="font-medium text-zinc-950 truncate" title="<%= aspiration.title %>">
+                                        <%= aspiration.title %>
+                                    </div>
+                                    <div class="font-mono text-[11px] text-zinc-500 tabular-nums mt-0.5">
+                                        <%= formatDate(aspiration.created_at) %>
+                                    </div>
+                                </td>
+
+                                <td class="px-5 py-3.5 whitespace-nowrap">
+                                    <div class="font-medium text-zinc-900"><%= aspiration.user.name %></div>
+                                    <div class="text-xs text-zinc-500">
+                                        <%= aspiration.is_anonymous ? 'Anonim di publik' : 'Terbuka' %>
+                                    </div>
+                                </td>
+
+                                <td class="px-5 py-3.5 capitalize text-zinc-700 whitespace-nowrap">
+                                    <%= aspiration.category %>
+                                </td>
+
+                                <td class="px-5 py-3.5 text-zinc-600 whitespace-nowrap">
+                                    <%= aspiration.type === 'voice' ? 'Suara' : 'Teks' %>
+                                </td>
+
+                                <td class="px-5 py-3.5 whitespace-nowrap">
+                                    <span class="text-xs font-semibold <%= st.cls %>"><%= st.label %></span>
+                                </td>
+
+                                <td class="px-5 py-3.5 text-right font-mono font-medium text-zinc-900 tabular-nums whitespace-nowrap">
+                                    <%= aspiration.upvotes_count %>
+                                </td>
+
+                                <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                                    <a href="/aspirations/<%= aspiration.id %>" class="inline-flex items-center rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition-colors whitespace-nowrap shrink-0">
+                                        Detail & Respons
+                                    </a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

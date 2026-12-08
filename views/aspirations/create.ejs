@@ -1,0 +1,239 @@
+<%- include('../partials/header', { title }) %>
+
+<div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8 enter-soft">
+    <!-- Breadcrumb & Header -->
+    <div class="mb-6">
+        <a href="/dashboard" class="arrow-link inline-flex items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-950 transition-colors">
+            <i data-lucide="arrow-left" class="arrow-icon arrow-icon-back h-3.5 w-3.5"></i>
+            <span>Kembali ke Dashboard</span>
+        </a>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-3">Buat Aspirasi Baru</h1>
+        <p class="mt-1 text-sm text-zinc-600">Tuliskan detail laporan secara ringkas dan jelas, atau sertakan rekaman suara.</p>
+    </div>
+
+    <!-- Form Container -->
+    <div class="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8">
+        <form id="aspirationForm" action="/aspirations" method="POST" enctype="multipart/form-data" class="space-y-6">
+            <% if (errors && errors.length > 0) { %>
+                <div role="alert" class="rounded-lg border border-rose-200 bg-rose-50/70 p-4 text-xs text-rose-900">
+                    <ul class="list-disc pl-4 space-y-1">
+                        <% errors.forEach((error) => { %>
+                            <li><%= error %></li>
+                        <% }) %>
+                    </ul>
+                </div>
+            <% } %>
+
+            <!-- Title -->
+            <div>
+                <label for="title" class="block text-sm font-medium text-zinc-800 mb-1.5">Judul Aspirasi atau Keluhan</label>
+                <input id="title" name="title" type="text" required
+                    value="<%= old?.title || '' %>"
+                    class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
+                    placeholder="Contoh: Kerusakan pendingin ruangan di Gedung Kuliah Umum 3.02">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Category -->
+                <div>
+                    <label for="category" class="block text-sm font-medium text-zinc-800 mb-1.5">Kategori</label>
+                    <select id="category" name="category" required
+                        class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150">
+                        <option value="akademik" <%= old?.category === 'akademik' ? 'selected' : '' %>>Akademik</option>
+                        <option value="fasilitas" <%= old?.category === 'fasilitas' ? 'selected' : '' %>>Fasilitas Kampus</option>
+                        <option value="layanan" <%= old?.category === 'layanan' ? 'selected' : '' %>>Layanan Mahasiswa</option>
+                        <option value="lainnya" <%= old?.category === 'lainnya' ? 'selected' : '' %>>Lainnya</option>
+                    </select>
+                </div>
+
+                <!-- Input Type -->
+                <div>
+                    <label for="type" class="block text-sm font-medium text-zinc-800 mb-1.5">Metode Penyampaian</label>
+                    <select id="type" name="type" required
+                        class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150">
+                        <option value="text" <%= old?.type === 'text' ? 'selected' : '' %>>Hanya Teks</option>
+                        <option value="voice" <%= old?.type === 'voice' ? 'selected' : '' %>>Teks & Rekaman Suara</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div>
+                <label for="content" class="block text-sm font-medium text-zinc-800 mb-1.5">Deskripsi Lengkap</label>
+                <textarea id="content" name="content" required rows="5"
+                    class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
+                    placeholder="Jelaskan lokasi, waktu kejadian, atau saran perbaikan secara lengkap..."><%= old?.content || '' %></textarea>
+            </div>
+
+            <!-- Voice Recorder Section -->
+            <div id="voiceSection" class="hidden rounded-lg border border-zinc-200 bg-[#FAFAFA] p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-zinc-800">Perekam Suara Langsung</span>
+                    <div class="flex items-center gap-2">
+                        <span id="recordingIndicator" class="hidden h-2 w-2 rounded-full bg-[#9B111E] animate-pulse"></span>
+                        <span id="timer" class="font-mono text-sm font-semibold text-zinc-900 tabular-nums">00:00</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" id="recordBtn"
+                        class="inline-flex items-center gap-2 rounded-lg bg-[#9B111E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#7F0D18] transition-colors duration-150 whitespace-nowrap shrink-0">
+                        <i data-lucide="mic" class="h-4 w-4"></i>
+                        <span>Mulai Rekam</span>
+                    </button>
+
+                    <button type="button" id="stopBtn" disabled
+                        class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 opacity-50 cursor-not-allowed hover:bg-zinc-50 transition-colors duration-150 whitespace-nowrap shrink-0">
+                        <i data-lucide="square" class="h-4 w-4"></i>
+                        <span>Hentikan</span>
+                    </button>
+
+                    <button type="button" id="resetBtn"
+                        class="hidden inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-600 hover:text-rose-700 hover:border-rose-200 transition-colors duration-150 whitespace-nowrap shrink-0">
+                        <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                        <span>Hapus</span>
+                    </button>
+                </div>
+
+                <input type="file" id="audio_file_input" name="audio" accept="audio/*" class="hidden">
+
+                <div id="audioPreviewContainer" class="hidden pt-3 border-t border-zinc-200">
+                    <p class="text-xs text-zinc-500 mb-2">Pratinjau rekaman:</p>
+                    <audio id="audioPlayback" controls class="w-full h-9 outline-none"></audio>
+                </div>
+            </div>
+
+            <!-- Anonymous Option -->
+            <div class="flex items-start gap-3 pt-1">
+                <input id="is_anonymous" name="is_anonymous" type="checkbox" value="1"
+                    class="mt-0.5 h-4 w-4 rounded border-zinc-300 text-[#9B111E] focus:ring-[#9B111E]">
+                <div class="text-sm">
+                    <label for="is_anonymous" class="font-medium text-zinc-800">Kirim sebagai Anonim</label>
+                    <p class="text-xs text-zinc-500 mt-0.5">Nama Anda disembunyikan di feed publik dan mahasiswa lain (tetap tercatat untuk Staff dan Admin).</p>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center justify-end gap-3 pt-5 border-t border-zinc-100">
+                <a href="/dashboard" class="btn-press rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50 whitespace-nowrap shrink-0">
+                    Batal
+                </a>
+                <button type="submit" id="submitBtn"
+                    class="btn-press rounded-lg bg-[#9B111E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#7F0D18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B111E] whitespace-nowrap shrink-0">
+                    Kirim Aspirasi
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const typeSelect = document.getElementById('type');
+        const voiceSection = document.getElementById('voiceSection');
+        const recordBtn = document.getElementById('recordBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const timerText = document.getElementById('timer');
+        const recordingIndicator = document.getElementById('recordingIndicator');
+        const audioPlayback = document.getElementById('audioPlayback');
+        const audioPreviewContainer = document.getElementById('audioPreviewContainer');
+        const audioFileInput = document.getElementById('audio_file_input');
+
+        let mediaRecorder;
+        let audioChunks = [];
+        let timerInterval;
+        let seconds = 0;
+
+        function toggleVoiceSection() {
+            if (typeSelect.value === 'voice') {
+                voiceSection.classList.remove('hidden');
+            } else {
+                voiceSection.classList.add('hidden');
+                resetRecording();
+            }
+        }
+
+        typeSelect.addEventListener('change', toggleVoiceSection);
+        toggleVoiceSection();
+
+        async function startRecording() {
+            audioChunks = [];
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+
+                mediaRecorder.ondataavailable = event => {
+                    audioChunks.push(event.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    audioPlayback.src = audioUrl;
+
+                    const file = new File([audioBlob], "recording.webm", { type: "audio/webm" });
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(file);
+                    audioFileInput.files = dataTransfer.files;
+
+                    audioPreviewContainer.classList.remove('hidden');
+                    resetBtn.classList.remove('hidden');
+                };
+
+                mediaRecorder.start();
+
+                recordBtn.disabled = true;
+                recordBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                stopBtn.disabled = false;
+                stopBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                recordingIndicator.classList.remove('hidden');
+
+                seconds = 0;
+                timerText.textContent = "00:00";
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+                    const secs = String(seconds % 60).padStart(2, '0');
+                    timerText.textContent = `${mins}:${secs}`;
+                }, 1000);
+            } catch (err) {
+                console.error("Microphone access error:", err);
+                alert("Tidak dapat mengakses mikrofon. Pastikan Anda memberikan izin akses mikrofon di browser.");
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+
+            clearInterval(timerInterval);
+            recordingIndicator.classList.add('hidden');
+
+            stopBtn.disabled = true;
+            stopBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+
+        function resetRecording() {
+            stopRecording();
+            audioChunks = [];
+            audioFileInput.value = '';
+            audioPlayback.src = '';
+
+            timerText.textContent = "00:00";
+            audioPreviewContainer.classList.add('hidden');
+            resetBtn.classList.add('hidden');
+
+            recordBtn.disabled = false;
+            recordBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        recordBtn.addEventListener('click', startRecording);
+        stopBtn.addEventListener('click', stopRecording);
+        resetBtn.addEventListener('click', resetRecording);
+    });
+</script>
+
+<%- include('../partials/footer') %>
