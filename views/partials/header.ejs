@@ -101,19 +101,29 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-grow">
+    <main class="flex-grow page-shell">
         <% if (flash && (flash.success || flash.error)) { %>
             <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-6">
                 <% if (flash.success) { %>
-                    <div role="status" class="enter-soft flex items-center gap-3 rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-emerald-900 text-sm">
-                        <i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-700"></i>
-                        <p class="font-medium"><%= flash.success %></p>
+                    <div role="status" class="flash-banner enter-soft flex items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-emerald-900 text-sm">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-700"></i>
+                            <p class="font-medium"><%= flash.success %></p>
+                        </div>
+                        <button type="button" data-dismiss-flash aria-label="Tutup notifikasi" class="text-emerald-700/70 hover:text-emerald-900 p-1 rounded transition-colors">
+                            <i data-lucide="x" class="h-4 w-4"></i>
+                        </button>
                     </div>
                 <% } %>
                 <% if (flash.error) { %>
-                    <div role="alert" class="enter-soft flex items-center gap-3 rounded-lg border border-rose-200 bg-rose-50/70 px-4 py-3 text-rose-900 text-sm">
-                        <i data-lucide="alert-circle" class="h-4 w-4 shrink-0 text-rose-700"></i>
-                        <p class="font-medium"><%= flash.error %></p>
+                    <div role="alert" class="flash-banner enter-soft flex items-center justify-between gap-3 rounded-lg border border-rose-200 bg-rose-50/70 px-4 py-3 text-rose-900 text-sm">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="alert-circle" class="h-4 w-4 shrink-0 text-rose-700"></i>
+                            <p class="font-medium"><%= flash.error %></p>
+                        </div>
+                        <button type="button" data-dismiss-flash aria-label="Tutup notifikasi" class="text-rose-700/70 hover:text-rose-900 p-1 rounded transition-colors">
+                            <i data-lucide="x" class="h-4 w-4"></i>
+                        </button>
                     </div>
                 <% } %>
             </div>

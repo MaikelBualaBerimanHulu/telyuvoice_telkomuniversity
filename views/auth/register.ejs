@@ -1,66 +1,103 @@
 <%- include('../partials/header', { title }) %>
 
-<div class="mx-auto max-w-md px-4 py-12 sm:px-6 enter-soft">
-    <div class="mb-8">
-        <h1 class="font-display text-2xl font-bold tracking-tight text-zinc-950">Daftar Akun Portal Pengaduan</h1>
-        <p class="mt-1.5 text-sm text-zinc-600">
-            Buat email dan sandi khusus Anda untuk masuk ke portal pengaduan, menyampaikan aspirasi, dan memantau tindak lanjut.
-        </p>
-    </div>
+<div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 enter-soft">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Column: Registration Form -->
+        <div class="lg:col-span-5">
+            <div class="mb-6">
+                <h1 class="font-display text-2xl font-bold tracking-tight text-zinc-950">Daftar Akun Portal Pengaduan</h1>
+                <p class="mt-1.5 text-sm text-zinc-600">
+                    Buat email dan sandi khusus untuk akses pengaduan dan pemantauan tindak lanjut.
+                </p>
+            </div>
 
-    <div class="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8">
-        <form class="space-y-4" action="/register" method="POST">
-            <% if (errors && errors.length > 0) { %>
-                <div role="alert" class="rounded-lg border border-rose-200 bg-rose-50/70 p-3.5 text-xs text-rose-900">
-                    <ul class="list-disc pl-4 space-y-1">
-                        <% errors.forEach((error) => { %>
-                            <li><%= error %></li>
-                        <% }) %>
-                    </ul>
+            <div class="rounded-xl border border-zinc-200 bg-white p-6 sm:p-7">
+                <form class="space-y-4" action="/register" method="POST">
+                    <% if (errors && errors.length > 0) { %>
+                        <div role="alert" class="rounded-lg border border-rose-200 bg-rose-50/70 p-3.5 text-xs text-rose-900">
+                            <ul class="list-disc pl-4 space-y-1">
+                                <% errors.forEach((error) => { %>
+                                    <li><%= error %></li>
+                                <% }) %>
+                            </ul>
+                        </div>
+                    <% } %>
+
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-zinc-800 mb-1.5">Nama Lengkap</label>
+                        <input id="name" name="name" type="text" required
+                            value="<%= old?.name || '' %>"
+                            class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
+                            placeholder="Nama lengkap Anda">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-zinc-800 mb-1.5">Email Portal</label>
+                        <input id="email" name="email" type="email" required
+                            value="<%= old?.email || '' %>"
+                            class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
+                            placeholder="nama@student.telkomuniversity.ac.id">
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-zinc-800 mb-1.5">Kata Sandi</label>
+                        <input id="password" name="password" type="password" required minlength="6"
+                            class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
+                            placeholder="Minimal 6 karakter">
+                    </div>
+
+                    <div>
+                        <label for="password_confirmation" class="block text-sm font-medium text-zinc-800 mb-1.5">Konfirmasi Kata Sandi</label>
+                        <input id="password_confirmation" name="password_confirmation" type="password" required minlength="6"
+                            class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
+                            placeholder="Ulangi kata sandi">
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit"
+                            class="btn-press w-full rounded-lg bg-[#9B111E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#7F0D18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B111E]">
+                            Buat Akun Portal
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-6 pt-5 border-t border-zinc-100 text-center text-xs text-zinc-600">
+                    Sudah memiliki akun portal?
+                    <a href="/login" class="font-semibold text-[#9B111E] hover:underline underline-offset-4">Masuk di sini</a>
                 </div>
-            <% } %>
+            </div>
+        </div>
 
-            <div>
-                <label for="name" class="block text-sm font-medium text-zinc-800 mb-1.5">Nama Lengkap</label>
-                <input id="name" name="name" type="text" required
-                    value="<%= old?.name || '' %>"
-                    class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
-                    placeholder="Nama lengkap Anda">
+        <!-- Right Column: Campus Illustration Panel -->
+        <div data-animate="scale" class="lg:col-span-7 space-y-5">
+            <div class="hero-media relative w-full aspect-[16/9] rounded-xl border border-zinc-200 bg-white overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center bg-zinc-50 text-zinc-400 p-6 text-center">
+                    <i data-lucide="megaphone" class="h-8 w-8 mb-2"></i>
+                    <span class="text-xs font-medium text-zinc-500">Suarakan Aspirasimu untuk Kampus yang Lebih Baik</span>
+                </div>
+                <img
+                    src="/assets/aistudio/asset_2_97d7dec1.jpeg"
+                    alt="Ilustrasi Suarakan Aspirasimu untuk Telkom University yang lebih baik"
+                    referrerpolicy="no-referrer"
+                    onerror="this.style.display='none'"
+                    class="relative z-10 h-full w-full object-contain bg-white"
+                >
             </div>
 
-            <div>
-                <label for="email" class="block text-sm font-medium text-zinc-800 mb-1.5">Email Portal</label>
-                <input id="email" name="email" type="email" required
-                    value="<%= old?.email || '' %>"
-                    class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
-                    placeholder="nama@student.telkomuniversity.ac.id">
+            <div class="rounded-xl border border-zinc-200 bg-white p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <h2 class="font-display text-sm font-semibold text-zinc-950">Terpantau Terbuka</h2>
+                    <p class="mt-1 text-xs text-zinc-600 leading-relaxed">
+                        Setiap aspirasi mendapat status penanganan dari Menunggu, Diproses, hingga Selesai beserta tanggapan resmi.
+                    </p>
+                </div>
+                <div>
+                    <h2 class="font-display text-sm font-semibold text-zinc-950">Dukungan Kolektif</h2>
+                    <p class="mt-1 text-xs text-zinc-600 leading-relaxed">
+                        Berikan dukungan (upvote) pada laporan mahasiswa lain agar isu prioritas kampus lebih cepat ditindaklanjuti.
+                    </p>
+                </div>
             </div>
-
-            <div>
-                <label for="password" class="block text-sm font-medium text-zinc-800 mb-1.5">Kata Sandi</label>
-                <input id="password" name="password" type="password" required minlength="6"
-                    class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
-                    placeholder="Minimal 6 karakter">
-            </div>
-
-            <div>
-                <label for="password_confirmation" class="block text-sm font-medium text-zinc-800 mb-1.5">Konfirmasi Kata Sandi</label>
-                <input id="password_confirmation" name="password_confirmation" type="password" required minlength="6"
-                    class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
-                    placeholder="Ulangi kata sandi">
-            </div>
-
-            <div class="pt-2">
-                <button type="submit"
-                    class="btn-press w-full rounded-lg bg-[#9B111E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#7F0D18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B111E]">
-                    Buat Akun Portal
-                </button>
-            </div>
-        </form>
-
-        <div class="mt-6 pt-5 border-t border-zinc-100 text-center text-xs text-zinc-600">
-            Sudah memiliki akun portal?
-            <a href="/login" class="font-semibold text-[#9B111E] hover:underline underline-offset-4">Masuk di sini</a>
         </div>
     </div>
 </div>

@@ -1,67 +1,104 @@
 <%- include('../partials/header', { title }) %>
 
-<div class="mx-auto max-w-md px-4 py-14 sm:px-6 enter-soft">
-    <div class="mb-8">
-        <h1 class="font-display text-2xl font-bold tracking-tight text-zinc-950">Masuk ke Portal Pengaduan</h1>
-        <p class="mt-1.5 text-sm text-zinc-600">
-            Masuk dengan email dan sandi akun portal Anda untuk mengirim atau mendukung aspirasi.
-        </p>
-    </div>
+<div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 enter-soft">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Column: Login Form & Admin Card -->
+        <div class="lg:col-span-5">
+            <div class="mb-6">
+                <h1 class="font-display text-2xl font-bold tracking-tight text-zinc-950">Masuk ke Portal Pengaduan</h1>
+                <p class="mt-1.5 text-sm text-zinc-600">
+                    Masuk dengan email dan sandi akun portal Anda untuk mengirim atau mendukung aspirasi.
+                </p>
+            </div>
 
-    <div class="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8">
-        <form class="space-y-5" action="/login" method="POST">
-            <% if (errors && errors.length > 0) { %>
-                <div role="alert" class="rounded-lg border border-rose-200 bg-rose-50/70 p-3.5 text-xs text-rose-900">
-                    <ul class="list-disc pl-4 space-y-1">
-                        <% errors.forEach((error) => { %>
-                            <li><%= error %></li>
-                        <% }) %>
-                    </ul>
+            <div class="rounded-xl border border-zinc-200 bg-white p-6 sm:p-7">
+                <form class="space-y-5" action="/login" method="POST">
+                    <% if (errors && errors.length > 0) { %>
+                        <div role="alert" class="rounded-lg border border-rose-200 bg-rose-50/70 p-3.5 text-xs text-rose-900">
+                            <ul class="list-disc pl-4 space-y-1">
+                                <% errors.forEach((error) => { %>
+                                    <li><%= error %></li>
+                                <% }) %>
+                            </ul>
+                        </div>
+                    <% } %>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-zinc-800 mb-1.5">Email Portal</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required
+                            value="<%= old?.email || '' %>"
+                            class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
+                            placeholder="nama@student.telkomuniversity.ac.id">
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-zinc-800 mb-1.5">Kata Sandi</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required
+                            class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
+                            placeholder="••••••••">
+                    </div>
+
+                    <div class="flex items-center">
+                        <input id="remember" name="remember" type="checkbox"
+                            class="h-4 w-4 rounded border-zinc-300 text-[#9B111E] focus:ring-[#9B111E]">
+                        <label for="remember" class="ml-2 block text-xs text-zinc-600">Tetap masuk di perangkat ini</label>
+                    </div>
+
+                    <button type="submit"
+                        class="btn-press w-full rounded-lg bg-[#9B111E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#7F0D18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B111E]">
+                        Masuk ke Portal
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-5 border-t border-zinc-100 text-center text-xs text-zinc-600">
+                    Ingin membuat email & sandi khusus portal Anda sendiri?
+                    <a href="/register" class="font-semibold text-[#9B111E] hover:underline underline-offset-4">Daftar akun portal</a>
                 </div>
-            <% } %>
-
-            <div>
-                <label for="email" class="block text-sm font-medium text-zinc-800 mb-1.5">Email Portal</label>
-                <input id="email" name="email" type="email" autocomplete="email" required
-                    value="<%= old?.email || '' %>"
-                    class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
-                    placeholder="nama@student.telkomuniversity.ac.id">
             </div>
 
-            <div>
-                <label for="password" class="block text-sm font-medium text-zinc-800 mb-1.5">Kata Sandi</label>
-                <input id="password" name="password" type="password" autocomplete="current-password" required
-                    class="block w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-[#9B111E] focus:ring-1 focus:ring-[#9B111E] outline-none transition-colors duration-150"
-                    placeholder="••••••••">
+            <!-- Admin Access Card -->
+            <div data-animate="scale" data-delay="1" class="mt-5 rounded-xl border border-zinc-200 bg-white p-5 flex items-center justify-between gap-4">
+                <div>
+                    <p class="text-xs font-semibold text-zinc-900">Akses Halaman Admin</p>
+                    <p class="text-xs text-zinc-500 mt-0.5">Buka konsol pengelola dengan sandi khusus admin.</p>
+                </div>
+                <a href="/admin/access" class="arrow-link btn-press rounded-lg border border-zinc-200 bg-[#FAFAFA] px-3.5 py-2 text-xs font-semibold text-zinc-800 hover:bg-zinc-100 whitespace-nowrap shrink-0">
+                    Buka Admin <span class="arrow-icon" aria-hidden="true">→</span>
+                </a>
             </div>
-
-            <div class="flex items-center">
-                <input id="remember" name="remember" type="checkbox"
-                    class="h-4 w-4 rounded border-zinc-300 text-[#9B111E] focus:ring-[#9B111E]">
-                <label for="remember" class="ml-2 block text-xs text-zinc-600">Tetap masuk di perangkat ini</label>
-            </div>
-
-            <button type="submit"
-                class="btn-press w-full rounded-lg bg-[#9B111E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#7F0D18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B111E]">
-                Masuk ke Portal
-            </button>
-        </form>
-
-        <div class="mt-6 pt-5 border-t border-zinc-100 text-center text-xs text-zinc-600">
-            Ingin membuat email & sandi khusus portal Anda sendiri?
-            <a href="/register" class="font-semibold text-[#9B111E] hover:underline underline-offset-4">Daftar akun portal</a>
         </div>
-    </div>
 
-    <!-- Admin Access Card -->
-    <div class="mt-5 rounded-xl border border-zinc-200 bg-white p-5 flex items-center justify-between gap-4">
-        <div>
-            <p class="text-xs font-semibold text-zinc-900">Akses Halaman Admin</p>
-            <p class="text-xs text-zinc-500 mt-0.5">Buka konsol pengelola dengan sandi khusus admin.</p>
+        <!-- Right Column: Campus Illustration Panel -->
+        <div data-animate="scale" class="lg:col-span-7 space-y-5">
+            <div class="hero-media relative w-full aspect-[16/9] rounded-xl border border-zinc-200 bg-white overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center bg-zinc-50 text-zinc-400 p-6 text-center">
+                    <i data-lucide="megaphone" class="h-8 w-8 mb-2"></i>
+                    <span class="text-xs font-medium text-zinc-500">Suarakan Aspirasimu untuk Kampus yang Lebih Baik</span>
+                </div>
+                <img
+                    src="/assets/aistudio/asset_2_97d7dec1.jpeg"
+                    alt="Ilustrasi Suarakan Aspirasimu untuk Telkom University yang lebih baik"
+                    referrerpolicy="no-referrer"
+                    onerror="this.style.display='none'"
+                    class="relative z-10 h-full w-full object-contain bg-white"
+                >
+            </div>
+
+            <div class="rounded-xl border border-zinc-200 bg-white p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <h2 class="font-display text-sm font-semibold text-zinc-950">Laporan Teks & Rekaman Suara</h2>
+                    <p class="mt-1 text-xs text-zinc-600 leading-relaxed">
+                        Sampaikan pengaduan fasilitas, akademik, atau layanan kampus secara tertulis maupun audio langsung dari browser.
+                    </p>
+                </div>
+                <div>
+                    <h2 class="font-display text-sm font-semibold text-zinc-950">Privasi Pelapor Terjaga</h2>
+                    <p class="mt-1 text-xs text-zinc-600 leading-relaxed">
+                        Tersedia opsi pengiriman anonim di halaman publik sembari memantau progres penanganan oleh pihak kampus.
+                    </p>
+                </div>
+            </div>
         </div>
-        <a href="/admin/access" class="arrow-link btn-press rounded-lg border border-zinc-200 bg-[#FAFAFA] px-3.5 py-2 text-xs font-semibold text-zinc-800 hover:bg-zinc-100 whitespace-nowrap shrink-0">
-            Buka Admin <span class="arrow-icon" aria-hidden="true">→</span>
-        </a>
     </div>
 </div>
 

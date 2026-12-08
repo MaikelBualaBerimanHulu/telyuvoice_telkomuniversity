@@ -19,7 +19,7 @@
     </div>
 
     <!-- Main Detail Container -->
-    <article class="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8 mb-6">
+    <article data-animate="scale" class="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8 mb-6">
         <!-- Unboxed Metadata Line -->
         <div class="flex flex-wrap items-center gap-1.5 text-xs text-zinc-500 mb-3">
             <span class="capitalize font-medium text-zinc-800"><%= aspiration.category %></span>
@@ -82,7 +82,7 @@
 
     <!-- Staff / Admin Status Console -->
     <% if (isAdminUnlocked) { %>
-        <section class="rounded-xl border border-zinc-200 bg-white p-6 mb-6">
+        <section data-animate="fade" class="rounded-xl border border-zinc-200 bg-white p-6 mb-6">
             <h2 class="font-display text-sm font-semibold text-zinc-950 mb-3">
                 Pembaruan Status (Staff & Administrator)
             </h2>
@@ -106,18 +106,18 @@
 
     <!-- Comments Section -->
     <section class="space-y-5">
-        <h2 class="font-display text-lg font-semibold text-zinc-950 tabular-nums">
+        <h2 data-animate class="font-display text-lg font-semibold text-zinc-950 tabular-nums">
             Tanggapan & Diskusi (<%= aspiration.comments.length %>)
         </h2>
 
         <% if (aspiration.comments.length === 0) { %>
-            <div class="rounded-xl border border-zinc-200 bg-white py-8 px-6 text-center">
+            <div data-animate="fade" class="rounded-xl border border-zinc-200 bg-white py-8 px-6 text-center">
                 <p class="text-sm text-zinc-500">Belum ada tanggapan untuk laporan ini.</p>
             </div>
         <% } else { %>
             <div class="rounded-xl border border-zinc-200 bg-white divide-y divide-zinc-200">
-                <% aspiration.comments.forEach((comment) => { %>
-                    <div class="p-5 sm:p-6 <%= comment.is_official ? 'bg-red-50/30' : '' %>">
+                <% aspiration.comments.forEach((comment, idx) => { %>
+                    <div data-animate="fade" data-delay="<%= (idx % 3) + 1 %>" class="p-5 sm:p-6 <%= comment.is_official ? 'bg-red-50/30' : '' %>">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <div class="flex flex-wrap items-center gap-1.5 text-xs">
                                 <span class="font-semibold text-zinc-950"><%= comment.user.name %></span>
@@ -139,7 +139,7 @@
         <% } %>
 
         <!-- Add Comment Form -->
-        <div class="rounded-xl border border-zinc-200 bg-white p-6">
+        <div data-animate="scale" class="rounded-xl border border-zinc-200 bg-white p-6">
             <h3 class="font-display text-sm font-semibold text-zinc-950 mb-3">Tulis Tanggapan</h3>
 
             <form action="/aspirations/<%= aspiration.id %>/comment" method="POST" class="space-y-4">

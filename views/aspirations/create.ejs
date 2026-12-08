@@ -12,7 +12,7 @@
     </div>
 
     <!-- Form Container -->
-    <div class="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8">
+    <div data-animate="scale" class="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8">
         <form id="aspirationForm" action="/aspirations" method="POST" enctype="multipart/form-data" class="space-y-6">
             <% if (errors && errors.length > 0) { %>
                 <div role="alert" class="rounded-lg border border-rose-200 bg-rose-50/70 p-4 text-xs text-rose-900">
@@ -66,7 +66,7 @@
             </div>
 
             <!-- Voice Recorder Section -->
-            <div id="voiceSection" class="hidden rounded-lg border border-zinc-200 bg-[#FAFAFA] p-5 space-y-4">
+            <div id="voiceSection" hidden class="panel-toggle is-hidden-panel rounded-lg border border-zinc-200 bg-[#FAFAFA] p-5 space-y-4">
                 <div class="flex items-center justify-between">
                     <span class="text-sm font-medium text-zinc-800">Perekam Suara Langsung</span>
                     <div class="flex items-center gap-2">
@@ -97,7 +97,7 @@
 
                 <input type="file" id="audio_file_input" name="audio" accept="audio/*" class="hidden">
 
-                <div id="audioPreviewContainer" class="hidden pt-3 border-t border-zinc-200">
+                <div id="audioPreviewContainer" hidden class="panel-toggle is-hidden-panel pt-3 border-t border-zinc-200">
                     <p class="text-xs text-zinc-500 mb-2">Pratinjau rekaman:</p>
                     <audio id="audioPlayback" controls class="w-full h-9 outline-none"></audio>
                 </div>
@@ -145,17 +145,50 @@
         let timerInterval;
         let seconds = 0;
 
-        function toggleVoiceSection() {
+        function showPanel(panel) {
+            if (!panel) return;
+            if (panel._hideTimer) {
+                clearTimeout(panel._hideTimer);
+                panel._hideTimer = null;
+            }
+            if (!panel.hidden && !panel.classList.contains('is-hidden-panel')) return;
+            panel.hidden = false;
+            panel.classList.add('is-hidden-panel');
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    panel.classList.remove('is-hidden-panel');
+                });
+            });
+        }
+
+        function hidePanel(panel, immediate) {
+            if (!panel) return;
+            if (panel._hideTimer) {
+                clearTimeout(panel._hideTimer);
+                panel._hideTimer = null;
+            }
+            panel.classList.add('is-hidden-panel');
+            if (immediate || panel.hidden) {
+                panel.hidden = true;
+                return;
+            }
+            panel._hideTimer = setTimeout(() => {
+                panel.hidden = true;
+                panel._hideTimer = null;
+            }, 220);
+        }
+
+        function toggleVoiceSection(immediate) {
             if (typeSelect.value === 'voice') {
-                voiceSection.classList.remove('hidden');
+                showPanel(voiceSection);
             } else {
-                voiceSection.classList.add('hidden');
-                resetRecording();
+                hidePanel(voiceSection, immediate);
+                resetRecording(immediate);
             }
         }
 
-        typeSelect.addEventListener('change', toggleVoiceSection);
-        toggleVoiceSection();
+        typeSelect.addEventListener('change', () => toggleVoiceSection(false));
+        toggleVoiceSection(true);
 
         async function startRecording() {
             audioChunks = [];
@@ -177,7 +210,7 @@
                     dataTransfer.items.add(file);
                     audioFileInput.files = dataTransfer.files;
 
-                    audioPreviewContainer.classList.remove('hidden');
+                    showPanel(audioPreviewContainer);
                     resetBtn.classList.remove('hidden');
                 };
 
@@ -216,14 +249,14 @@
             stopBtn.classList.add('opacity-50', 'cursor-not-allowed');
         }
 
-        function resetRecording() {
+        function resetRecording(immediate) {
             stopRecording();
             audioChunks = [];
             audioFileInput.value = '';
             audioPlayback.src = '';
 
             timerText.textContent = "00:00";
-            audioPreviewContainer.classList.add('hidden');
+            hidePanel(audioPreviewContainer, immediate === true);
             resetBtn.classList.add('hidden');
 
             recordBtn.disabled = false;
@@ -232,7 +265,7 @@
 
         recordBtn.addEventListener('click', startRecording);
         stopBtn.addEventListener('click', stopRecording);
-        resetBtn.addEventListener('click', resetRecording);
+        resetBtn.addEventListener('click', () => resetRecording(false));
     });
 </script>
 

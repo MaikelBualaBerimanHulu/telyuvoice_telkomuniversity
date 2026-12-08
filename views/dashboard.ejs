@@ -1,12 +1,12 @@
 <%- include('partials/header', { title }) %>
 
 <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 enter-soft">
-    <!-- Page Header with Campus Photo -->
-    <div class="rounded-xl border border-zinc-200 bg-white overflow-hidden mb-6 grid grid-cols-1 md:grid-cols-12 items-stretch">
-        <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-center gap-4">
+    <!-- Page Header with Dashboard Aspirasi Visual -->
+    <div data-animate="fade" class="rounded-xl border border-zinc-200 bg-white overflow-hidden mb-6 grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-4">
             <div>
                 <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">Dashboard Aspirasi</h1>
-                <p class="mt-1.5 text-sm text-zinc-600 max-w-[50ch]">Pantau, saring, dan dukung laporan mahasiswa Telkom University secara terbuka.</p>
+                <p class="mt-1.5 text-sm text-zinc-600 max-w-[46ch]">Pantau, saring, dan dukung laporan mahasiswa Telkom University secara terbuka.</p>
             </div>
             <div>
                 <a href="/aspirations/create" class="btn-press inline-flex items-center justify-center gap-2 rounded-lg bg-[#9B111E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#7F0D18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B111E] whitespace-nowrap shrink-0">
@@ -15,22 +15,22 @@
                 </a>
             </div>
         </div>
-        <div class="md:col-span-5 hero-media relative min-h-[170px] bg-zinc-100 border-t md:border-t-0 md:border-l border-zinc-200 overflow-hidden">
-            <div class="absolute inset-0 flex items-center justify-center text-zinc-400 text-xs">
-                <span>Telkom University</span>
+        <div class="lg:col-span-7 hero-media relative aspect-[16/9] bg-white border-t lg:border-t-0 lg:border-l border-zinc-200 overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center bg-zinc-50 text-zinc-400 text-xs">
+                <span>Dashboard Aspirasi Telkom University</span>
             </div>
             <img
-                src="/assets/aistudio/image_0b5d1f06.png"
-                alt="Gedung Bangkit Rektorat Kampus Telkom University"
+                src="/assets/aistudio/asset-3_8a9830ea.jpeg"
+                alt="Banner Dashboard Aspirasi Mahasiswa Telkom University"
                 referrerpolicy="no-referrer"
                 onerror="this.style.display='none'"
-                class="relative z-10 h-full w-full object-cover object-center"
+                class="relative z-10 h-full w-full object-contain bg-white"
             >
         </div>
     </div>
 
     <!-- Filters & Search Bar -->
-    <div class="rounded-xl border border-zinc-200 bg-white p-4 mb-6">
+    <div data-animate="fade" data-delay="1" class="rounded-xl border border-zinc-200 bg-white p-4 mb-6">
         <form action="/dashboard" method="GET" class="grid grid-cols-1 md:grid-cols-12 gap-3">
             <!-- Search -->
             <div class="md:col-span-4 relative">
@@ -89,7 +89,7 @@
 
     <!-- Feed -->
     <% if (aspirations.length === 0) { %>
-        <div class="rounded-xl border border-zinc-200 bg-white py-16 px-6 text-center">
+        <div data-animate="scale" class="rounded-xl border border-zinc-200 bg-white py-16 px-6 text-center">
             <i data-lucide="inbox" class="mx-auto h-8 w-8 text-zinc-300 mb-3"></i>
             <h3 class="font-display text-base font-semibold text-zinc-950">Tidak ada aspirasi yang cocok</h3>
             <p class="mt-1 text-sm text-zinc-500">Ubah kata kunci pencarian atau pilih filter kategori dan status lain.</p>
@@ -101,7 +101,7 @@
         </div>
     <% } else { %>
         <div class="rounded-xl border border-zinc-200 bg-white divide-y divide-zinc-200">
-            <% aspirations.forEach((aspiration) => { %>
+            <% aspirations.forEach((aspiration, idx) => { %>
                 <%
                     const statusMap = {
                         pending: { label: 'Menunggu Verifikasi', cls: 'text-amber-700' },
@@ -110,7 +110,7 @@
                     };
                     const st = statusMap[aspiration.status] || statusMap.pending;
                 %>
-                <article class="p-6 hover:bg-zinc-50/50 transition-colors duration-150">
+                <article data-animate="scale" data-delay="<%= (idx % 3) + 1 %>" class="p-6 hover:bg-zinc-50/50 transition-colors duration-150">
                     <div class="flex flex-col md:flex-row md:items-start justify-between gap-5">
                         <!-- Content Column -->
                         <div class="flex-grow min-w-0 space-y-2.5">
@@ -184,7 +184,7 @@
 
         <!-- Pagination -->
         <% if (pagination && pagination.totalPages > 1) { %>
-            <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div data-animate="fade" class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <p class="text-xs text-zinc-500 tabular-nums">
                     Halaman <%= pagination.currentPage %> dari <%= pagination.totalPages %> · Total <%= pagination.total %> laporan
                 </p>

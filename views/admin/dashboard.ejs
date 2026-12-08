@@ -24,7 +24,7 @@
     </div>
 
     <!-- Stats Strip -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-zinc-200 bg-white divide-y lg:divide-y-0 lg:divide-x divide-zinc-200 mb-8">
+    <div data-animate="fade" class="grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-zinc-200 bg-white divide-y lg:divide-y-0 lg:divide-x divide-zinc-200 mb-8">
         <div class="p-5">
             <p class="text-xs font-medium text-zinc-500">Total Laporan</p>
             <p class="mt-1.5 font-mono text-2xl font-semibold text-zinc-950 tabular-nums"><%= stats.total %></p>
@@ -44,7 +44,7 @@
     </div>
 
     <!-- Dense Data Table -->
-    <div class="rounded-xl border border-zinc-200 bg-white overflow-hidden">
+    <div data-animate="scale" data-delay="1" class="rounded-xl border border-zinc-200 bg-white overflow-hidden">
         <div class="px-6 py-4 border-b border-zinc-200 flex items-center justify-between">
             <h2 class="font-display text-base font-semibold text-zinc-950">Daftar Pengaduan</h2>
             <span class="font-mono text-xs text-zinc-500 tabular-nums"><%= aspirations.length %> entri</span>

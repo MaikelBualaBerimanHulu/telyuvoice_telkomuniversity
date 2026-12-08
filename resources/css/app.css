@@ -52,7 +52,80 @@
 
 @layer components {
     .enter-soft {
-        animation: softSettle 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation: softSettle 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Page-level in/out transition */
+    .page-shell {
+        animation: softSettle 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        transition: opacity 150ms cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .page-shell.page-leaving {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    /* Scroll in/out transitions for text and components */
+    .anim-ready [data-animate] {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 340ms cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+    }
+
+    .anim-ready [data-animate='fade'] {
+        transform: translateY(8px);
+    }
+
+    .anim-ready [data-animate='scale'] {
+        transform: translateY(10px) scale(0.985);
+    }
+
+    .anim-ready [data-animate].is-in {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    .anim-ready [data-animate][data-delay='1'].is-in {
+        transition-delay: 50ms;
+    }
+    .anim-ready [data-animate][data-delay='2'].is-in {
+        transition-delay: 100ms;
+    }
+    .anim-ready [data-animate][data-delay='3'].is-in {
+        transition-delay: 150ms;
+    }
+    .anim-ready [data-animate][data-delay='4'].is-in {
+        transition-delay: 200ms;
+    }
+
+    /* Reset delay on exit so elements animate out smoothly without lag */
+    .anim-ready [data-animate]:not(.is-in) {
+        transition-delay: 0ms;
+    }
+
+    /* Flash message out transition */
+    .flash-banner {
+        transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .flash-banner.is-leaving {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    /* Panel toggle in/out (e.g. voice recorder section) */
+    .panel-toggle {
+        transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .panel-toggle.is-hidden-panel {
+        opacity: 0;
+        transform: translateY(-6px);
+        pointer-events: none;
     }
 
     .btn-press {
@@ -93,13 +166,26 @@
     }
 
     details[open] > .faq-body {
-        animation: faqReveal 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation: faqReveal 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    details > .faq-body {
+        transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    details.faq-closing > .faq-body {
+        opacity: 0;
+        transform: translateY(-4px);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+    .anim-ready [data-animate] {
+        opacity: 1 !important;
+        transform: none !important;
     }
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
