@@ -6,7 +6,7 @@
         "build": "vite build",
         "dev": "vite build && node server.js",
         "start": "node server.js",
-        "lint": "node --check server.js src/store.js"
+        "lint": "node --check server.js api/index.js src/store.js"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

@@ -93,9 +93,15 @@ function buildCookieString(req, value, maxAgeSeconds) {
     return parts.join('; ');
 }
 
-// Ensure upload directory exists for voice recordings
-const voicesDir = path.join(__dirname, 'public', 'storage', 'voices');
-fs.mkdirSync(voicesDir, { recursive: true });
+// Ensure upload directory exists for voice recordings (use /tmp on read-only serverless FS)
+const voicesDir = process.env.VERCEL
+    ? path.join('/tmp', 'telyu-voices')
+    : path.join(__dirname, 'public', 'storage', 'voices');
+try {
+    fs.mkdirSync(voicesDir, { recursive: true });
+} catch {
+    // Ignore if filesystem is read-only during static analysis
+}
 
 // Multer config for voice aspiration uploads (max 15MB)
 const storage = multer.diskStorage({
@@ -131,6 +137,7 @@ app.set('trust proxy', 1);
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/storage/voices', express.static(voicesDir));
 app.use('/src/assets', express.static(path.join(__dirname, 'src', 'assets')));
 
 // Signed cookie session middleware (supports CHIPS Partitioned cookies in HTTPS iframes)
@@ -756,6 +763,10 @@ app.post('/admin/aspirations/:id/status', requireAdminUnlocked, (req, res) => {
     return res.redirect(`/aspirations/${raw.id}`);
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Telyu Voice listening on http://0.0.0.0:${PORT}`);
-});
+if (!process.env.VERCEL) {
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Telyu Voice listening on http://0.0.0.0:${PORT}`);
+    });
+}
+
+export default app;
